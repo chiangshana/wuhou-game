@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>吳侯的遊戲</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #0a0908;
+            color: #c8b88a;
+            font-family: 'Noto Serif SC', 'SimSun', serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ── Root / App Shell ── */
+        #root { width: 100%; height: 100vh; }
+
+        #app-root {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100vh;
+            transition: opacity 0.25s ease;
+        }
+
+        /* ── Scene transitions ── */
+        #app-root.scene-out { opacity: 0; transform: scale(0.98); transition: opacity 0.25s ease, transform 0.25s ease; }
+        #app-root.scene-in  { animation: scene-fade-in 0.4s ease forwards; }
+        @keyframes scene-fade-in {
+            from { opacity: 0; transform: scale(0.98); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+
+        /* ── Header ── */
+        #app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            border-bottom: 1px solid #2e2418;
+            background: #080706;
+            flex-shrink: 0;
+        }
+
+        .hdr-left { display: flex; flex-direction: column; gap: 3px; }
+        .hdr-title { font-size: 18px; letter-spacing: 4px; color: #e8d5a0; }
+        .hdr-char  { font-size: 11px; color: #7a6a40; letter-spacing: 2px; }
+        .hdr-tut-btn { font-size: 10px; padding: 3px 9px; color: #6a5a38; border-color: #2a2010; letter-spacing: 1px; }
+        .hdr-tut-btn:hover { color: #c8a850; border-color: #5a4a20; }
+
+        .hdr-stats { display: flex; gap: 10px; align-items: center; }
+        .stat {
+            display: flex; flex-direction: column; align-items: center;
+            background: #12100a;
+            border: 1px solid #2e2418;
+            border-radius: 4px;
+            padding: 4px 10px;
+            min-width: 52px;
+        }
+        .stat-l { font-size: 10px; color: #6a5a38; letter-spacing: 1px; }
+        .stat-v { font-size: 15px; color: #c8b060; font-weight: bold; line-height: 1.3; }
+        .stat-warn { border-color: #5a1a1a; }
+        .stat-warn .stat-v { color: #e03030; }
+        .stat-warn { animation: pulse-danger 1.5s infinite alternate; }
+        @keyframes pulse-danger {
+            from { box-shadow: none; }
+            to   { box-shadow: 0 0 8px rgba(200,40,40,0.4); }
+        }
+
+        /* ── Body (two-column layout) ── */
+        #app-body {
+            display: flex;
+            flex: 1;
+            min-height: 0;
+            gap: 0;
+        }
+
+        /* Left column: log + main area */
+        #app-log-col {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 0;
+            min-height: 0;
+            padding: 12px 10px 12px 16px;
+            gap: 10px;
+        }
+
+        /* Right sidebar: hand + npcs */
+        #app-side {
+            display: flex;
+            flex-direction: column;
+            width: 220px;
+            flex-shrink: 0;
+            border-left: 1px solid #1e1a10;
+            background: #06060504;
+            padding: 10px 10px 10px 10px;
+            gap: 12px;
+            min-height: 0;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #2e2418 transparent;
+        }
+
+        /* ── Log ── */
+        #app-log {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            border: 1px solid #1e1a10;
+            border-radius: 6px;
+            padding: 14px 16px;
+            background: #080806;
+            scrollbar-width: thin;
+            scrollbar-color: #3a2e1e #080806;
+        }
+
+        .log-line {
+            font-size: 13px;
+            color: #a89868;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+        .log-hdr {
+            color: #c8a050;
+            font-weight: bold;
+            margin-top: 4px;
+            letter-spacing: 1px;
+        }
+
+        /* ── Main area ── */
+        #app-main {
+            flex-shrink: 0;
+            max-height: 42vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #2e2418 transparent;
+        }
+
+        /* ── Location grid ── */
+        .loc-prompt {
+            font-size: 13px;
+            color: #7a6a40;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .loc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .loc-card {
+            border: 1px solid #2e2418;
+            border-radius: 8px;
+            padding: 14px 12px;
+            background: color-mix(in srgb, var(--loc-bg, #1a1408) 15%, #0a0806);
+            cursor: pointer;
+            transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+            position: relative;
+            overflow: hidden;
+        }
+        .loc-card::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, var(--loc-bg, #3a2a10) 0%, transparent 60%);
+            opacity: 0.12;
+            pointer-events: none;
+        }
+        .loc-card:hover {
+            border-color: color-mix(in srgb, var(--loc-bg, #8a7040) 60%, #8a7040);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+        .loc-icon  { font-size: 24px; margin-bottom: 6px; }
+        .loc-name  { font-size: 14px; color: #e0d0a0; font-weight: bold; letter-spacing: 1px; margin-bottom: 2px; }
+        .loc-sub   { font-size: 10px; color: #7a6a40; letter-spacing: 1px; margin-bottom: 6px; }
+        .loc-desc  { font-size: 11px; color: #907a50; line-height: 1.5; margin-bottom: 6px; }
+        .loc-hint  { font-size: 10px; color: #506840; border-top: 1px solid #1e1a10; padding-top: 6px; line-height: 1.4; }
+
+        /* ── Choices ── */
+        .choice-wrap {
+            border: 1px solid #2e2418;
+            border-radius: 6px;
+            padding: 14px 16px;
+            background: #080806;
+        }
+        .choice-text {
+            font-size: 13px;
+            color: #c8b88a;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+        .btn-row { display: flex; gap: 10px; }
+        .btn-col { display: flex; flex-direction: column; gap: 6px; }
+
+        .btn {
+            background: #141008;
+            border: 1px solid #4a3a1e;
+            color: #c8b88a;
+            padding: 8px 18px;
+            font-size: 13px;
+            font-family: inherit;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.12s, border-color 0.12s;
+            text-align: left;
+            line-height: 1.5;
+        }
+        .btn:hover { background: #201a0e; border-color: #8a7040; }
+        .btn-yes  { border-color: #506840; }
+        .btn-yes:hover { border-color: #80a060; background: #0e1a0a; }
+        .btn-no   { color: #706050; }
+        .btn-no:hover { color: #a09070; }
+        .btn-opt  {}
+        .btn-warn { border-color: #5a2020; color: #c08060; }
+        .btn-warn:hover { border-color: #902020; }
+        .warn-txt { color: #c04040; font-size: 10px; }
+        .btn-restart { margin-top: 12px; padding: 10px 28px; letter-spacing: 2px; font-size: 14px; }
+
+        /* ── Panel labels ── */
+        .panel-label {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: #4a3a20;
+            margin-bottom: 6px;
+            border-bottom: 1px solid #1e1a10;
+            padding-bottom: 4px;
+        }
+
+        .empty-msg { font-size: 11px; color: #3a2e18; padding: 8px 0; }
+
+        /* ── Hand cards (pcard) ── */
+        #app-hand-wrap { flex-shrink: 0; }
+
+        #app-hand {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .pcard {
+            border-radius: 6px;
+            padding: 8px 9px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            position: relative;
+            transition: transform 0.15s, box-shadow 0.15s;
+            user-select: none;
+        }
+        .pcard-func_card {
+            background: linear-gradient(150deg, #0e1a0a, #0a1206);
+            border: 1px solid #3a5a28;
+        }
+        .pcard-func_card:hover { box-shadow: 0 0 10px rgba(80,180,60,0.2); }
+        .pcard-negative {
+            background: linear-gradient(150deg, #180a0a, #0e0606);
+            border: 1px solid #5a2020;
+        }
+        .pcard-equip  { border: 1px solid #4a3a10; background: #12100a; }
+        .pcard-char   { border: 1px solid #2a3a5a; background: #0a0e16; }
+        .pcard-disabled { opacity: 0.35; }
+
+        /* ── Card artwork (when image is present) ── */
+        .pcard-artwork {
+            background-image: var(--card-img);
+            background-size: cover;
+            background-position: center top;
+            min-height: 140px;
+            border-width: 2px !important;
+            position: relative;
+        }
+        .pcard-negative.pcard-artwork { border-color: #8a6010 !important; }
+        .pcard-artwork .pcard-sym  { display: none; }
+        .pcard-artwork .pcard-name {
+            position: relative;
+            display: inline-block;
+            background: rgba(6,4,2,0.72);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 11px;
+        }
+        .pcard-artwork .pcard-sub,
+        .pcard-artwork .pcard-txt  {
+            position: relative;
+            background: rgba(6,4,2,0.65);
+            padding: 1px 6px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        .pcard-sym  { font-size: 18px; line-height: 1; opacity: 0.85; }
+        .pcard-name { font-size: 12px; color: #e0d0a0; font-weight: bold; line-height: 1.2; }
+        .pcard-cnt  { color: #c8a050; font-size: 11px; }
+        .pcard-sub  { font-size: 9px; color: #7a6a40; }
+        .pcard-txt  { font-size: 10px; color: #907a50; line-height: 1.4; }
+
+        /* drag states */
+        .pcard-drag { cursor: grab; }
+        .pcard-drag:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(0,0,0,0.6); }
+        .pcard-drag:active { cursor: grabbing; }
+        .pcard-dragging { opacity: 0.3; transform: translateY(-6px) rotate(2deg); }
+
+        .drop-glow {
+            animation: target-pulse 0.7s infinite alternate;
+            border-color: #c07030 !important;
+        }
+        @keyframes target-pulse {
+            from { box-shadow: 0 0 6px rgba(200,100,30,0.5); }
+            to   { box-shadow: 0 0 14px rgba(200,100,30,0.9); }
+        }
+        .drop-over {
+            border-color: #e0b040 !important;
+            box-shadow: 0 0 18px rgba(220,180,60,0.7) !important;
+            transform: scale(1.04);
+        }
+
+        /* ── Conquest drop zone ── */
+        .conquest-zone {
+            border: 2px dashed #3a6030;
+            border-radius: 6px;
+            padding: 12px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: default;
+            transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+        }
+        .cz-icon { font-size: 20px; opacity: 0.6; }
+        .cz-txt  { font-size: 10px; color: #60a040; text-align: center; line-height: 1.4; }
+        .conquest-zone.drop-glow {
+            border-color: #70c050 !important;
+            animation: target-pulse-green 0.7s infinite alternate;
+        }
+        @keyframes target-pulse-green {
+            from { box-shadow: 0 0 6px rgba(100,200,60,0.4); }
+            to   { box-shadow: 0 0 16px rgba(100,200,60,0.8); }
+        }
+        .conquest-zone.drop-over {
+            background: #0e2a0a;
+            border-color: #80d060 !important;
+            box-shadow: 0 0 20px rgba(100,220,80,0.6) !important;
+        }
+
+        /* ── NPC panel ── */
+        #app-npc-wrap { flex-shrink: 0; }
+
+        #app-npc { display: flex; flex-direction: column; gap: 6px; }
+
+        .npc-card {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #1e1a10;
+            border-radius: 5px;
+            padding: 6px 8px;
+            background: #0a0806;
+            cursor: default;
+            position: relative;
+            transition: border-color 0.12s, opacity 0.15s;
+        }
+        .npc-card:hover { border-color: #3a2e18; }
+        .npc-card.npc-used { opacity: 0.4; }
+        .npc-card.npc-used::after {
+            content: '已出力';
+            position: absolute; top: 4px; right: 5px;
+            font-size: 9px; color: #5a4a28; letter-spacing: 1px;
+        }
+        .npc-card.drop-over { border-color: #e0b040 !important; box-shadow: 0 0 12px rgba(220,180,60,0.5) !important; }
+
+        /* Tier badge */
+        .npc-tier {
+            flex-shrink: 0;
+            width: 18px; height: 18px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 9px; font-weight: bold; letter-spacing: 0;
+        }
+        .tier-bronze { background: #3a2010; color: #b07040; border: 1px solid #6a4020; }
+        .tier-silver { background: #1a2030; color: #90a0c0; border: 1px solid #405070; }
+        .tier-gold   { background: #2a1a00; color: #e0b040; border: 1px solid #7a5010;
+                       box-shadow: 0 0 4px rgba(200,150,20,0.3); }
+
+        .npc-icon { font-size: 18px; flex-shrink: 0; }
+        .npc-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+        .npc-name { font-size: 12px; color: #e0d0a0; font-weight: bold; }
+        .npc-title { font-size: 10px; color: #6a5a38; font-weight: normal; }
+        .npc-stats { display: flex; gap: 8px; font-size: 10px; color: #7a6a40; }
+
+        /* ── Tutorial overlay ── */
+        #tutorial-overlay {
+            position: fixed; inset: 0; z-index: 9999;
+            background: rgba(4, 3, 2, 0.93);
+            display: flex; align-items: center; justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+        .tut-box {
+            width: min(680px, 96vw);
+            max-height: 90vh;
+            display: flex; flex-direction: column;
+            background: #0e0c08;
+            border: 1px solid #4a3a1e;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 40px rgba(100,80,20,0.12);
+            overflow: hidden;
+        }
+        .tut-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px 22px;
+            border-bottom: 1px solid #2e2418;
+            flex-shrink: 0;
+        }
+        .tut-badge {
+            font-size: 10px; letter-spacing: 4px; color: #7a6a40;
+        }
+        .tut-skip {
+            font-size: 11px; color: #5a4a28; background: none; border: none;
+            cursor: pointer; font-family: inherit; letter-spacing: 1px;
+            transition: color 0.15s;
+        }
+        .tut-skip:hover { color: #a09060; }
+        .tut-slide-title {
+            font-size: 22px; color: #e8d590; letter-spacing: 3px;
+            padding: 22px 24px 10px;
+            flex-shrink: 0;
+        }
+        .tut-slide-body {
+            flex: 1; overflow-y: auto; padding: 4px 24px 20px;
+            scrollbar-width: thin; scrollbar-color: #2e2418 transparent;
+        }
+        .tut-desc {
+            font-size: 13px; color: #b0a07a; line-height: 1.9;
+            margin-bottom: 12px;
+        }
+        .tut-desc strong { color: #e0c880; }
+        .tut-mt { margin-top: 14px; }
+        .tut-roles { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
+        .tut-role {
+            display: flex; align-items: baseline; gap: 12px;
+            padding: 8px 12px;
+            background: #080706; border: 1px solid #2a2010; border-radius: 5px;
+        }
+        .tut-gen  { font-size: 10px; color: #6a5a38; letter-spacing: 2px; flex-shrink: 0; width: 72px; }
+        .tut-rname { font-size: 14px; color: #e0c880; font-weight: bold; flex-shrink: 0; width: 100px; }
+        .tut-rsub  { font-size: 11px; color: #806a40; }
+        .tut-goals { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
+        .tut-goal {
+            padding: 9px 14px; border-radius: 5px; font-size: 13px; line-height: 1.5;
+        }
+        .tut-good { background: #081408; border: 1px solid #304820; color: #90c870; }
+        .tut-good strong { color: #a0e880; }
+        .tut-bad  { background: #120808; border: 1px solid #4a1818; color: #c07060; }
+        .tut-bad  strong { color: #e09070; }
+        .tut-locs { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
+        .tut-loc  {
+            display: flex; align-items: flex-start; gap: 12px;
+            padding: 8px 12px; background: #080706;
+            border: 1px solid #2a2010; border-radius: 5px;
+            font-size: 12px; color: #a09060; line-height: 1.6;
+        }
+        .tut-icon { font-size: 18px; flex-shrink: 0; width: 24px; text-align: center; }
+        .tut-cards { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+        .tut-card {
+            padding: 10px 14px; border-radius: 6px;
+            border-left: 3px solid transparent;
+        }
+        .tut-neg  { background: #120808; border-color: #7a2020; }
+        .tut-func { background: #080e06; border-color: #3a6028; }
+        .tut-cname { font-size: 13px; color: #e0c880; font-weight: bold; margin-bottom: 5px; }
+        .tut-cbody { font-size: 12px; color: #907860; line-height: 1.7; }
+        .tut-cbody strong { color: #d0a050; }
+        .tut-warn {
+            background: #0e0a04; border: 1px solid #5a3a10;
+            border-radius: 5px; padding: 10px 14px;
+            font-size: 12px; color: #b07030; line-height: 1.7;
+            margin-top: 12px;
+        }
+        .tut-npc-help { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+        .tut-npc-row {
+            padding: 9px 14px; background: #080706;
+            border: 1px solid #2a2010; border-radius: 5px;
+            font-size: 12px; color: #907860; line-height: 1.6;
+        }
+        .tut-tag {
+            display: inline-block; padding: 1px 7px; border-radius: 3px;
+            font-size: 11px; font-weight: bold;
+        }
+        .tut-tag-neg { background: #2a0808; border: 1px solid #6a2020; color: #e08060; }
+        .tut-tips { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+        .tut-tip {
+            padding: 9px 14px; background: #080706;
+            border: 1px solid #2a2010; border-radius: 5px;
+            font-size: 12px; color: #907860; line-height: 1.7;
+        }
+        .tut-tip strong { color: #d0b060; }
+        .tut-start {
+            font-size: 16px; color: #e0c870; letter-spacing: 3px;
+            text-align: center; margin-top: 22px; padding-top: 18px;
+            border-top: 1px solid #2a2010;
+        }
+        .tut-footer {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px 22px;
+            border-top: 1px solid #2e2418;
+            flex-shrink: 0;
+        }
+        .tut-dots { display: flex; gap: 7px; }
+        .tut-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #2e2418; cursor: pointer;
+            transition: background 0.15s, transform 0.15s;
+        }
+        .tut-dot:hover { background: #5a4a28; }
+        .tut-dot-active { background: #8a7040; transform: scale(1.3); }
+        .tut-nav { display: flex; gap: 10px; }
+        .tut-prev { color: #6a5a38; border-color: #2e2418; }
+        .tut-prev:hover { color: #a09060; }
+        .tut-next { border-color: #5a4a1e; color: #c8b060; min-width: 110px; text-align: center; }
+        .tut-next:hover { border-color: #9a8040; background: #18140a; }
+        .tut-next-final { border-color: #7a6030 !important; color: #e8d080 !important; }
+        .tut-next-final:hover { background: #201a08 !important; border-color: #b09050 !important; }
+
+        /* ── Sun Quan drop zone (縱欲牌 target) ── */
+        .sunquan-zone {
+            display: flex; align-items: center; gap: 9px;
+            border: 1px solid #4a3a10;
+            border-radius: 5px;
+            padding: 7px 9px;
+            background: #0a0806;
+            cursor: default;
+            transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+            margin-bottom: 6px;
+        }
+        .sq-icon { font-size: 20px; flex-shrink: 0; }
+        .sq-info { display: flex; flex-direction: column; gap: 2px; }
+        .sq-name { font-size: 12px; color: #c8a850; font-weight: bold; }
+        .sq-sub  { font-size: 10px; color: #5a4a25; font-weight: normal; margin-left: 4px; }
+        .sq-desc { font-size: 10px; color: #6a5830; line-height: 1.4; margin-top: 2px; }
+        .sunquan-zone.drop-glow {
+            border-color: #c8a040 !important;
+            animation: target-pulse-gold 0.7s infinite alternate;
+        }
+        .sunquan-zone.drop-over {
+            background: #18120a;
+            border-color: #e0c060 !important;
+            box-shadow: 0 0 18px rgba(200,160,50,0.6) !important;
+        }
+        @keyframes target-pulse-gold {
+            from { box-shadow: 0 0 6px rgba(200,160,50,0.4); }
+            to   { box-shadow: 0 0 16px rgba(200,160,50,0.85); }
+        }
+
+        /* When dragging 縱欲牌, NPCs glow red (danger) instead of amber */
+        body.indulge-dragging [data-npc-drop].drop-glow {
+            border-color: #a03020 !important;
+            animation: target-pulse-danger 0.7s infinite alternate !important;
+        }
+        body.indulge-dragging [data-npc-drop].drop-over {
+            background: #1a0808 !important;
+            border-color: #c04030 !important;
+            box-shadow: 0 0 18px rgba(200,60,30,0.7) !important;
+        }
+        @keyframes target-pulse-danger {
+            from { box-shadow: 0 0 6px rgba(200,60,30,0.5); }
+            to   { box-shadow: 0 0 14px rgba(200,60,30,0.9); }
+        }
+
+        /* ── Ending screen ── */
+        .ending {
+            border: 1px solid #7a5a20;
+            border-radius: 6px;
+            padding: 22px 20px;
+            background: #0e0c08;
+            text-align: center;
+        }
+        .ending-title { font-size: 22px; color: #e8c860; letter-spacing: 4px; }
+        .ending-sub   { font-size: 12px; color: #8a7840; margin-top: 6px; letter-spacing: 1px; }
+        .ending-body  { font-size: 13px; color: #a09070; margin-top: 14px; line-height: 1.9; text-align: left; }
+    </style>
+  <script type="module" crossorigin src="/assets/index-DUaYsYv4.js"></script>
+</head>
+<body>
+    <div id="root"><div style="padding:40px;color:#6a5a40;">載入中……</div></div>
+</body>
+</html>

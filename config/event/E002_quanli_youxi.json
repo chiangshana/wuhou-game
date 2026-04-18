@@ -1,0 +1,94 @@
+{
+    "id": "E002",
+    "name": "权力的游戏",
+    "text": "固定周期事件：吴侯召集议事",
+    "is_replay": 1,
+    "auto_start": false,
+    "start_trigger": true,
+    "on": {
+        "round_begin": 1,
+        "round_interval": 3
+    },
+    "condition": {},
+    "settlement": [
+        {
+            "tips_text": "吴侯召集议事。鲁肃、张昭在场，吴国太偶尔出现。",
+            "action": {
+                "option": {
+                    "text": "吴侯在上座，看向你。\n今日议事，你如何？",
+                    "icon": "cards/sunquan",
+                    "items": [
+                        {
+                            "text": "亲自出席，在主公面前畅所欲言。",
+                            "tag": "op_attend"
+                        },
+                        {
+                            "text": "派吕蒙代为出席。",
+                            "tag": "op_send_lvmeng"
+                        },
+                        {
+                            "text": "托病不去。",
+                            "tag": "op_skip"
+                        }
+                    ]
+                },
+                "cases": {
+                    "op_attend": {
+                        "sub_option": {
+                            "text": "你在主公面前畅所欲言。说什么？",
+                            "items": [
+                                {
+                                    "text": "谈军政大事，兵马粮草。",
+                                    "tag": "say_military"
+                                },
+                                {
+                                    "text": "谈赤壁之后的战略布局。",
+                                    "tag": "say_strategy"
+                                },
+                                {
+                                    "text": "提及伯符（孙策）旧事。",
+                                    "tag": "say_bofus",
+                                    "warning": "⚠ 带孙策/伯符/兄长的选项请谨慎"
+                                }
+                            ]
+                        },
+                        "cases": {
+                            "say_military": {
+                                "prompt": "孙权听完，微微颔首。鲁肃在一旁记下了你说的话，回头会在主公面前换一个说法。\n不管说什么，他都会有别的想法。",
+                                "slander_tick": 1
+                            },
+                            "say_strategy": {
+                                "prompt": "你侃侃而谈。孙权的眼神游移，你说话时他在想别的事。\n不管说什么，他都会有别的想法。",
+                                "slander_tick": 1
+                            },
+                            "say_bofus": {
+                                "prompt": "孙权的表情瞬间变了。\n\n议事就此结束。",
+                                "add_card": 4000001,
+                                "slander_tick": 2,
+                                "tips_text": "【警告】提及先主公触发不满+1，谗言积累翻倍。"
+                            }
+                        }
+                    },
+                    "op_send_lvmeng": {
+                        "prompt": "你派吕蒙去了。孙权问起你的去向，吕蒙如实相告。\n晚些时候，一张【吴侯的不满】送到了你手上。",
+                        "add_card": 4000001,
+                        "tips_text": "获得【吴侯的不满】×1"
+                    },
+                    "op_skip": {
+                        "prompt": "你没去。吴国太与鲁肃单独陪伴了孙权一个下午。\n谗言积累极快，快到令人心惊。",
+                        "add_card": [4000001, 4000001],
+                        "slander_tick": 3,
+                        "tips_text": "获得【吴侯的不满】×2，谗言大量积累"
+                    }
+                }
+            }
+        },
+        {
+            "tips_text": "",
+            "action": {
+                "prompt": "议事结束后，孙权留下了鲁肃。\n你不知道他们谈了什么。",
+                "event_on": ["E003_tuixin_zhibo"]
+            }
+        }
+    ]
+}

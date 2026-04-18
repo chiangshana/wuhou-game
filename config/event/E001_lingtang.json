@@ -1,0 +1,66 @@
+{
+    "id": "E001",
+    "name": "灵堂",
+    "text": "开场固定事件，游戏序章",
+    "is_replay": 0,
+    "auto_start": true,
+    "start_trigger": true,
+    "on": {
+        "game_start": 1
+    },
+    "condition": {},
+    "settlement": [
+        {
+            "tips_text": "先主公孙策遭到暗杀，骤然离世。少主孙权继承江东大位。",
+            "action": {
+                "prompt": "灵堂之上，烛火幽幽。你站在孙策的灵位前，感受着来自四面八方的试探目光。"
+            }
+        },
+        {
+            "tips_text": "",
+            "action": {
+                "option": {
+                    "text": "少主孙权走到你身边，低声开口——\n"公瑾，你意下如何？"",
+                    "icon": "cards/sunquan",
+                    "items": [
+                        {
+                            "text": "下跪，发誓永固江东，誓死追随。",
+                            "tag": "op_loyal"
+                        },
+                        {
+                            "text": "拱手，以大局为重，先谈军政。",
+                            "tag": "op_pragmatic"
+                        },
+                        {
+                            "text": "沉默，只是看着他。",
+                            "tag": "op_silent"
+                        }
+                    ]
+                },
+                "cases": {
+                    "op_loyal": {
+                        "prompt": "你下跪，起誓。拥护主公孙权成就一番霸业，生死无悔，永固江东。\n孙权扶起你，眼中有你看不懂的情绪。",
+                        "counter+charm": 1
+                    },
+                    "op_pragmatic": {
+                        "prompt": "你拱手，言及兵事。孙权听完，点头，却没有看你。\n"就这样吧，公瑾。"",
+                        "counter+authority": 1
+                    },
+                    "op_silent": {
+                        "prompt": "你们就这么对视了片刻。孙权先移开目光。\n没有人知道你们之间发生了什么。",
+                        "add_card": 4000001,
+                        "tips_text": "获得【吴侯的不满】×1"
+                    }
+                }
+            }
+        },
+        {
+            "tips_text": "你成了江东大都督、常务副主公。",
+            "action": {
+                "prompt": "从此，你手握江东军政大权。\n\n——欢迎来到《吴侯的游戏》。",
+                "add_card": [2000001, 2000002, 2000003, 2000004],
+                "event_on": ["E002_quanli_youxi"]
+            }
+        }
+    ]
+}

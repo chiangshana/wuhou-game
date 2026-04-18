@@ -1,0 +1,42 @@
+{
+    "configVersion": 20260417000000,
+    "default_language_code": "zhTW",
+
+    "counters": {
+        "dissatisfaction": { "name": "吳侯的不滿", "max": 3,  "on_max": "spawn_suspicion" },
+        "suspicion":       { "name": "大猜忌",     "max": 7,  "on_max": "trigger_bingian" },
+        "slander":         { "name": "讒言積累",   "max": 999 },
+        "round":           { "name": "當前回合",   "max": 999 },
+        "generation":      { "name": "世代",       "max": 4   },
+        "authority":       { "name": "權勢",       "max": 10  },
+        "physique":        { "name": "體魄",       "max": 10, "initial": 5 },
+        "charm":           { "name": "魅力",       "max": 999 },
+        "wisdom":          { "name": "智謀",       "max": 999 }
+    },
+
+    "flags": {
+        "sunce_mentioned": false,
+        "yuxiao_equipped": false,
+        "taishici_saved": false,
+        "taishici_dead": false,
+        "chibi_done": false,
+        "chibi_devoted": false,
+        "chibi_private": false,
+        "kongming_partner": false,
+        "kongming_rival": false,
+        "nanjun_failed": false,
+        "bingian_triggered": false,
+        "warned_kongming": false,
+        "burned_cao_letter": false,
+        "lushu_cautious": false,
+        "lumu_reads": false,
+        "jingzhou_recovered": false
+    },
+
+    "generation_map": {
+        "1": { "char_id": 2000001, "name": "周瑜" },
+        "2": { "char_id": 2000003, "name": "魯肅" },
+        "3": { "char_id": 2000004, "name": "呂蒙" },
+        "4": { "char_id": 9000001, "name": "陸遜" }
+    }
+}

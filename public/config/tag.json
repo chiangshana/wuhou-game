@@ -1,0 +1,145 @@
+{
+    "physique": {
+        "id": 1001,
+        "name": "體魄",
+        "code": "physique",
+        "type": "stat",
+        "text": "武力與耐力，軍事行動的基礎。",
+        "can_add": 1,
+        "can_visible": 1,
+        "can_inherit": 1,
+        "can_negative_and_zero": 1
+    },
+    "charm": {
+        "id": 1002,
+        "name": "魅力",
+        "code": "charm",
+        "type": "stat",
+        "text": "影響他人的能力，外交與懷柔的根基。",
+        "can_add": 1,
+        "can_visible": 1,
+        "can_inherit": 1,
+        "can_negative_and_zero": 1
+    },
+    "wisdom": {
+        "id": 1003,
+        "name": "智謀",
+        "code": "wisdom",
+        "type": "stat",
+        "text": "謀略與洞察，運籌帷幄之根本。",
+        "can_add": 1,
+        "can_visible": 1,
+        "can_inherit": 1,
+        "can_negative_and_zero": 1
+    },
+    "authority": {
+        "id": 1004,
+        "name": "權勢",
+        "code": "authority",
+        "type": "stat",
+        "text": "在江東的實際影響力與威望。過高則令吳侯不安。",
+        "can_add": 1,
+        "can_visible": 1,
+        "can_inherit": 0,
+        "can_negative_and_zero": 1
+    },
+    "military": {
+        "id": 1005,
+        "name": "戰陣",
+        "code": "military",
+        "type": "buff",
+        "text": "統兵作戰的專項能力。",
+        "can_add": 1,
+        "can_visible": 1,
+        "can_inherit": 1,
+        "can_negative_and_zero": 0
+    },
+    "fate_bond": {
+        "id": 1010,
+        "name": "命運的羈絆",
+        "code": "fate_bond",
+        "type": "special",
+        "text": "與吳侯有著某種深刻的糾纏。凡持有此標籤的角色，皆會令吳侯產生猜忌。",
+        "can_add": 0,
+        "can_visible": 1,
+        "can_inherit": 0,
+        "can_negative_and_zero": 0
+    },
+    "heartless": {
+        "id": 1011,
+        "name": "六親不認",
+        "code": "heartless",
+        "type": "debuff",
+        "text": "眼中只有軍政大事，對人情冷漠。",
+        "can_add": 1,
+        "can_visible": 1,
+        "can_inherit": 0,
+        "can_negative_and_zero": 0
+    },
+    "protagonist": {
+        "id": 1020,
+        "name": "主角",
+        "code": "protagonist",
+        "type": "identity",
+        "text": "當代大都督。",
+        "can_add": 0,
+        "can_visible": 0,
+        "can_inherit": 1,
+        "can_negative_and_zero": 0
+    },
+    "owned": {
+        "id": 1021,
+        "name": "已擁有",
+        "code": "owned",
+        "type": "identity",
+        "text": "此牌在隊伍中。",
+        "can_add": 0,
+        "can_visible": 0,
+        "can_inherit": 0,
+        "can_negative_and_zero": 0
+    },
+    "lord": {
+        "id": 1022,
+        "name": "吳侯",
+        "code": "lord",
+        "type": "identity",
+        "text": "江東之主。",
+        "can_add": 0,
+        "can_visible": 1,
+        "can_inherit": 0,
+        "can_negative_and_zero": 0
+    },
+    "trusted": {
+        "id": 1030,
+        "name": "可信賴",
+        "code": "trusted",
+        "type": "buff",
+        "text": "此角色可以真正信任。",
+        "can_add": 0,
+        "can_visible": 1,
+        "can_inherit": 0,
+        "can_negative_and_zero": 0
+    },
+    "slanderer": {
+        "id": 1031,
+        "name": "進讒言",
+        "code": "slanderer",
+        "type": "debuff",
+        "text": "此角色會在吳侯面前積累對你的讒言。",
+        "can_add": 0,
+        "can_visible": 1,
+        "can_inherit": 0,
+        "can_negative_and_zero": 0
+    },
+    "enemy": {
+        "id": 1040,
+        "name": "天敵",
+        "code": "enemy",
+        "type": "special",
+        "text": "你最恨的人。接觸相關事件必定損失智謀。",
+        "can_add": 0,
+        "can_visible": 1,
+        "can_inherit": 0,
+        "can_negative_and_zero": 0
+    }
+}

@@ -1,0 +1,55 @@
+{
+    "id": "E002",
+    "name": "權力的遊戲",
+    "text": "固定週期事件：吳侯召集議事",
+    "is_replay": 1,
+    "auto_start": false,
+    "start_trigger": true,
+    "on": {
+        "round_interval": 6,
+        "round_fixed": 6
+    },
+    "condition": {},
+    "settlement": [
+        {
+            "tips_text": "吳侯召集議事。魯肅、張昭在場，吳國太偶爾出現。",
+            "action": {
+                "option": {
+                    "text": "吳侯在上座，看向你。\n今日議事，你如何？",
+                    "icon": "cards/sunquan",
+                    "items": [
+                        {
+                            "text": "親自出席，在主公面前暢所欲言。",
+                            "tag": "op_attend"
+                        },
+                        {
+                            "text": "派呂蒙代為出席。",
+                            "tag": "op_send_lvmeng"
+                        },
+                        {
+                            "text": "託病不去。",
+                            "tag": "op_skip"
+                        }
+                    ]
+                },
+                "cases": {
+                    "op_attend": {
+                        "prompt": "你親自出席，在主公面前暢所欲言。不管說什麼，他都會有別的想法。\n魯肅在一旁記下了你說的話，回頭會在主公面前換一個說法。",
+                        "slander_tick": 1
+                    },
+                    "op_send_lvmeng": {
+                        "prompt": "你派呂蒙去了。孫權問起你的去向，呂蒙如實相告。\n晚些時候，一張【吳侯的不滿】送到了你手上。",
+                        "add_card": 4000001,
+                        "tips_text": "獲得【吳侯的不滿】×1"
+                    },
+                    "op_skip": {
+                        "prompt": "你沒去。吳國太與魯肅單獨陪伴了孫權一個下午。\n讒言積累極快，快到令人心驚。",
+                        "add_card": [4000001, 4000001],
+                        "slander_tick": 3,
+                        "tips_text": "獲得【吳侯的不滿】×2，讒言大量積累"
+                    }
+                }
+            }
+        }
+    ]
+}

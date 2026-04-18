@@ -1,0 +1,38 @@
+{
+    "id": "E003",
+    "name": "推心置腹",
+    "text": "固定触发：你必须向鲁肃吐露心声",
+    "is_replay": 1,
+    "auto_start": false,
+    "start_trigger": true,
+    "on": {
+        "round_fixed": 5,
+        "round_interval": 10
+    },
+    "condition": {},
+    "settlement": [
+        {
+            "tips_text": "鲁肃来访。",
+            "action": {
+                "prompt": "鲁肃坐在你对面，等着你说话。\n他是你最好的朋友。他身上有【进谗言】的标签，这是底层设定，没有办法改变。\n但他是你最好的朋友。这也是底层设定，同样没有办法改变。",
+                "confirm": {
+                    "text": "将心里话对鲁肃全盘托出？\n（他以后会利用这些信息在主公面前中伤你。但他依旧是你最好的朋友。）",
+                    "icon": "cards/lusu",
+                    "confirm_text": "说",
+                    "cancel_text": "沉默"
+                },
+                "success": {
+                    "prompt": "你说了。全都说了。\n鲁肃认真地听，认真地点头，回去之后认真地在孙权面前转述了一遍，添油加醋，换了一个你不认识的说法。",
+                    "slander_tick": 2,
+                    "counter+charm": 1,
+                    "tips_text": "谗言大量积累，但你们的友情加深了。"
+                },
+                "failed": {
+                    "prompt": "你沉默着。鲁肃叹了口气，没有追问。\n你们之间多了一些说不清的距离。",
+                    "add_card": 4000001,
+                    "tips_text": "获得【吴侯的不满】×1（孙权不满你与鲁肃关系疏远）"
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,240 @@
+{
+    "2000001": {
+        "id": 2000001,
+        "name": "周瑜",
+        "title": "江东大都督",
+        "text": "你自己。一代大都督，常务副主公，手握江东军政大权。",
+        "type": "char",
+        "rare": 3,
+        "resource": "cards/zhouyu",
+        "tag": {
+            "体魄": 3,
+            "魅力": 2,
+            "智慧": 3,
+            "战阵": 3,
+            "权势": 3,
+            "命运的羁绊": 1,
+            "主角": 1,
+            "已拥有": 1
+        },
+        "equips": ["武器", "服装", "玉器"],
+        "card_vanishing": 0,
+        "is_only": 1
+    },
+    "2000002": {
+        "id": 2000002,
+        "name": "孙权",
+        "title": "吴侯",
+        "text": "江东之主，你的主公。喜怒无常，疑心深重，又对你有着某种说不清道不明的执念。",
+        "type": "char",
+        "rare": 3,
+        "resource": "cards/sunquan",
+        "tag": {
+            "魅力": 2,
+            "智慧": 2,
+            "吴侯": 1,
+            "已拥有": 1
+        },
+        "equips": [],
+        "card_vanishing": 0,
+        "is_only": 1
+    },
+    "2000003": {
+        "id": 2000003,
+        "name": "鲁肃",
+        "title": "至交好友",
+        "text": "你最好的朋友，也是天天在主公面前进你谗言的人。这是他的底层设定，没有办法。",
+        "type": "char",
+        "rare": 2,
+        "resource": "cards/lusu",
+        "tag": {
+            "智慧": 2,
+            "魅力": 2,
+            "进谗言": 1,
+            "已拥有": 1
+        },
+        "equips": [],
+        "card_vanishing": 0,
+        "is_only": 1
+    },
+    "2000004": {
+        "id": 2000004,
+        "name": "吕蒙",
+        "title": "蒙蒙",
+        "text": "唯一真正可以信任的人。他身上的猜忌无法像你一样控制，请务必替他消干净。",
+        "type": "char",
+        "rare": 2,
+        "resource": "cards/lvmeng",
+        "tag": {
+            "体魄": 3,
+            "智慧": 1,
+            "战阵": 2,
+            "可信赖": 1,
+            "命运的羁绊": 1,
+            "已拥有": 1
+        },
+        "equips": [],
+        "card_vanishing": 0,
+        "is_only": 1
+    },
+    "2000005": {
+        "id": 2000005,
+        "name": "张昭",
+        "title": "托孤重臣",
+        "text": "先主公留下的老臣，立场复杂。固定出现在议事场合，会积累谗言。",
+        "type": "char",
+        "rare": 2,
+        "resource": "cards/zhangzhao",
+        "tag": {
+            "智慧": 2,
+            "进谗言": 1
+        },
+        "equips": [],
+        "card_vanishing": 0,
+        "is_only": 1
+    },
+    "2000006": {
+        "id": 2000006,
+        "name": "吴国太",
+        "title": "主公之母",
+        "text": "吴侯的生母，偶尔出现在议事场合。单独与吴侯交流时猜忌积累极快，请尽量出席议事。",
+        "type": "char",
+        "rare": 2,
+        "resource": "cards/wuguotai",
+        "tag": {
+            "魅力": 3,
+            "进谗言": 1
+        },
+        "equips": [],
+        "card_vanishing": 0,
+        "is_only": 1
+    },
+    "2000007": {
+        "id": 2000007,
+        "name": "太史慈",
+        "title": "猛将",
+        "text": "可靠的武将。攻打南郡时若未及时撤兵，他将有生命危险。",
+        "type": "char",
+        "rare": 2,
+        "resource": "cards/taishici",
+        "tag": {
+            "体魄": 3,
+            "战阵": 3,
+            "命运的羁绊": 1
+        },
+        "equips": [],
+        "card_vanishing": 0,
+        "is_only": 1
+    },
+    "2000008": {
+        "id": 2000008,
+        "name": "诸葛亮",
+        "title": "天敌",
+        "text": "你最恨的人。在这个世界上你不恨其他任何人，唯独恨他。接触相关事件必损智慧。",
+        "type": "char",
+        "rare": 3,
+        "resource": "cards/zhugeliang",
+        "tag": {
+            "智慧": 4,
+            "天敌": 1
+        },
+        "equips": [],
+        "card_vanishing": 0,
+        "is_only": 1
+    },
+    "3000001": {
+        "id": 3000001,
+        "name": "征服卡",
+        "title": "攻城略地",
+        "text": "乱世之中最常见的事件。处理起来得心应手——但不要试图在荆州使用，消不掉的。",
+        "type": "func_card",
+        "rare": 1,
+        "resource": "cards/func_conquest",
+        "tag": {},
+        "card_vanishing": 1,
+        "use_condition": {
+            "!counter.荆州相关": 1
+        }
+    },
+    "3000002": {
+        "id": 3000002,
+        "name": "奢靡卡",
+        "title": "挥金如土",
+        "text": "你变卖全部家产才得钱五万，平时连衣服都没得换。消耗此卡极为困难，江东上下节衣缩食。",
+        "type": "func_card",
+        "rare": 2,
+        "resource": "cards/func_luxury",
+        "tag": {},
+        "card_vanishing": 1
+    },
+    "3000003": {
+        "id": 3000003,
+        "name": "杀戮卡",
+        "title": "自刎归天",
+        "text": "（已禁用）",
+        "type": "func_card",
+        "rare": 3,
+        "resource": "cards/func_kill",
+        "tag": {},
+        "card_vanishing": 0,
+        "disabled": 1
+    },
+    "3000004": {
+        "id": 3000004,
+        "name": "纵欲卡",
+        "title": "专属消遣",
+        "text": "使用对象固定为孙权。可消除吴侯的不满与猜忌。放到其他事件里孙权会直接爆七张大猜忌。",
+        "type": "func_card",
+        "rare": 2,
+        "resource": "cards/func_indulge",
+        "tag": {},
+        "card_vanishing": 1,
+        "use_target": "孙权"
+    },
+    "4000001": {
+        "id": 4000001,
+        "name": "吴侯的不满",
+        "title": "吴侯的不满",
+        "text": "主公不高兴了。三张自动合成大猜忌。",
+        "type": "negative",
+        "rare": 1,
+        "resource": "cards/neg_dissatisfaction",
+        "tag": {},
+        "card_vanishing": 0,
+        "stack_limit": 3,
+        "on_max_stack": {
+            "remove_self": 1,
+            "add_card": 4000002
+        }
+    },
+    "4000002": {
+        "id": 4000002,
+        "name": "大猜忌",
+        "title": "这江东到底你是主还是我是主",
+        "text": "触发条件不明，无法真正消除。只能在期限内反复安抚。若持有数量过多将触发【兵谏】。",
+        "type": "negative",
+        "rare": 2,
+        "resource": "cards/neg_suspicion",
+        "tag": {},
+        "card_vanishing": 0
+    },
+    "5000001": {
+        "id": 5000001,
+        "name": "孙氏祖传玉箫",
+        "title": "众筹定制装备",
+        "text": "特殊装备，无法自主卸下。装备后删除【六亲不认】标签，减少体魄与战阵。但可抵消吴侯的不满（非折卡形式，以预防潜在不满为主）。在【执子之手】中拒绝吴侯可移除此装备。",
+        "type": "equip",
+        "rare": 3,
+        "resource": "cards/equip_yuxiao",
+        "slot": "玉器",
+        "tag": {
+            "体魄": -1,
+            "战阵": -1
+        },
+        "on_equip": {
+            "remove_tag": ["六亲不认"]
+        },
+        "card_vanishing": 0,
+        "is_only": 1
+    }
+}

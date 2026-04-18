@@ -1,0 +1,65 @@
+{
+    "id": "E007",
+    "name": "吳侯隨機聊天",
+    "text": "孫權不定時找你說話，氣氛輕鬆，但選項有陷阱",
+    "is_replay": 1,
+    "auto_start": false,
+    "start_trigger": true,
+    "on": {
+        "round_interval": 8,
+        "round_fixed": 9
+    },
+    "condition": {},
+    "settlement": [
+        {
+            "tips_text": "",
+            "action": {
+                "option": {
+                    "text": "孫權難得悠閒地找你說話。\n氣氛看起來不錯。\n\n「公瑾，你說……」",
+                    "items": [
+                        {
+                            "text": "「江東如今形勢，主公有何打算？」",
+                            "tag": "op_strategy"
+                        },
+                        {
+                            "text": "「主公今日氣色不錯。」",
+                            "tag": "op_compliment"
+                        },
+                        {
+                            "text": "「臣有一事，想請教主公。」",
+                            "tag": "op_question"
+                        },
+                        {
+                            "text": "提起伯符（孫策）往事。",
+                            "tag": "op_bofus",
+                            "warning": "⚠ 帶孫策/伯符/兄長的選項絕對不要選"
+                        }
+                    ]
+                },
+                "cases": {
+                    "op_strategy": {
+                        "prompt": "孫權聽完，笑了笑。\n「你說得有理。」\n你從他眼神裡看不出他到底有沒有在聽。\n\n回去的路上，你收到一張【吳侯的不滿】。",
+                        "add_card": 4000001,
+                        "tips_text": "不管說什麼，他都會有別的想法。"
+                    },
+                    "op_compliment": {
+                        "prompt": "孫權愣了一下，然後笑起來。\n「公瑾你今天說話奇怪。」\n\n氣氛比平時好了一點點。\n他難得地留你多坐了一會兒。",
+                        "add_card": 3000004,
+                        "tips_text": "難得的平和收場。獲得【縱欲牌】×1（吳侯今日心情頗佳）"
+                    },
+                    "op_question": {
+                        "prompt": "你問了一個關於軍政的問題。\n孫權認真回答了。\n你聽完，覺得他答非所問。\n他聽完你的追問，覺得你話太多。",
+                        "add_card": 4000001,
+                        "tips_text": "獲得【吳侯的不滿】×1"
+                    },
+                    "op_bofus": {
+                        "prompt": "孫權的臉色瞬間變了。\n\n「公瑾你先退下吧。」\n\n他的聲音很平靜。那種平靜比憤怒更讓人不安。",
+                        "add_card": [4000001, 4000001],
+                        "slander_tick": 2,
+                        "tips_text": "【警告】提及先主公：獲得【吳侯的不滿】×2，讒言積累"
+                    }
+                }
+            }
+        }
+    ]
+}

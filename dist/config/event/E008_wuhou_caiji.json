@@ -1,0 +1,63 @@
+{
+    "id": "E008",
+    "name": "吳侯的猜忌",
+    "text": "不定時隨機爆發，觸發條件不明",
+    "is_replay": 1,
+    "auto_start": false,
+    "start_trigger": true,
+    "on": {
+        "round_interval": 9,
+        "round_fixed": 13
+    },
+    "condition": {},
+    "settlement": [
+        {
+            "tips_text": "「這江東到底你是主，還是我是主？」",
+            "action": {
+                "option": {
+                    "text": "孫權今日無緣無故發作。\n你不知道自己做了什麼，但你顯然做了什麼。\n\n你如何應對？",
+                    "items": [
+                        {
+                            "text": "誠懇認錯，請主公息怒。",
+                            "tag": "op_apologize"
+                        },
+                        {
+                            "text": "據理力爭，解釋自己的行為。",
+                            "tag": "op_explain"
+                        },
+                        {
+                            "text": "什麼都不說，沉默地等他說完。",
+                            "tag": "op_silent"
+                        },
+                        {
+                            "text": "使用縱欲牌安撫（消一張大猜忌）。",
+                            "tag": "op_indulge"
+                        }
+                    ]
+                },
+                "cases": {
+                    "op_apologize": {
+                        "prompt": "你認錯了。你甚至不確定自己在認什麼錯。\n孫權沉默片刻，揮手讓你退下。\n\n猜忌沒有消除，只是今天先按下去了。",
+                        "add_card": 4000002,
+                        "tips_text": "獲得【大猜忌】×1（認錯反而加重了他的猜疑）"
+                    },
+                    "op_explain": {
+                        "prompt": "你試圖解釋。\n孫權越聽臉色越難看。\n\n「公瑾，你不必再說了。」",
+                        "add_card": [4000002, 4000002],
+                        "tips_text": "獲得【大猜忌】×2（越解釋越糟）"
+                    },
+                    "op_silent": {
+                        "prompt": "你沉默著。孫權也沉默著。\n你們就這樣對峙了很久。\n\n最後孫權先開口說了別的事情，像是什麼都沒發生過。",
+                        "add_card": 4000002,
+                        "tips_text": "獲得【大猜忌】×1（沉默有效緩解了當下，但猜忌本身無法消除）"
+                    },
+                    "op_indulge": {
+                        "prompt": "今日的猜忌以另一種方式化解了。\n\n孫權之後什麼都沒再說。",
+                        "remove_suspicion": 1,
+                        "tips_text": "消除【大猜忌】×1（需持有縱欲牌——引擎已判斷）"
+                    }
+                }
+            }
+        }
+    ]
+}

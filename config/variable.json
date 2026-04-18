@@ -1,0 +1,30 @@
+{
+    "configVersion": 20260417000000,
+    "default_language_code": "zhCN",
+
+    "counters": {
+        "dissatisfaction":   { "name": "吴侯的不满",   "max": 3,  "on_max": "spawn_suspicion" },
+        "suspicion":         { "name": "大猜忌",       "max": 7,  "on_max": "trigger_bingian" },
+        "round":             { "name": "当前回合",     "max": 999 },
+        "generation":        { "name": "当代主角世代", "max": 4   },
+        "authority":         { "name": "权势",         "max": 10  },
+        "global_wins":       { "name": "胜利次数",     "max": 999 },
+        "chibi_done":        { "name": "赤壁已完成",   "max": 1   },
+        "nanjun_failed":     { "name": "南郡失利",     "max": 1   },
+        "bingian_triggered": { "name": "兵谏已触发",   "max": 1   }
+    },
+
+    "flags": {
+        "sunce_mentioned": false,
+        "yuxiao_equipped": false,
+        "taishici_saved": false,
+        "lvmeng_suspicion_inherited": false
+    },
+
+    "generation_map": {
+        "1": { "char_id": 2000001, "name": "周瑜" },
+        "2": { "char_id": 2000003, "name": "鲁肃" },
+        "3": { "char_id": 2000004, "name": "吕蒙" },
+        "4": { "char_id": 9000001, "name": "陆逊" }
+    }
+}

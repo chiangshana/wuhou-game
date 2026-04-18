@@ -1,0 +1,39 @@
+{
+    "id": "E010",
+    "name": "兵諫",
+    "text": "後期強制事件：你必須去打荊州",
+    "is_replay": 0,
+    "auto_start": false,
+    "start_trigger": true,
+    "on": {},
+    "condition": {},
+    "location": "headquarters",
+    "settlement": [
+        {
+            "tips_text": "猜忌已積累至極限。",
+            "action": {
+                "prompt": "你有足夠的權力和威望做這件事。\n不管你想不想和主公對峙，你都必須去打荊州。\n\n這是你和孫權之間的攤牌。"
+            }
+        },
+        {
+            "tips_text": "",
+            "action": {
+                "confirm": {
+                    "text": "帶兵出征，以行動向主公證明你的立場。\n\n（攻略組：此事件檢定一定會過，不影響當前進度。）",
+                    "confirm_text": "出兵",
+                    "cancel_text": "——"
+                },
+                "success": {
+                    "prompt": "你率兵出征。\n孫權站在城樓上目送你離去，沒有說話。\n\n你也沒有回頭。",
+                    "remove_suspicion": 3,
+                    "set_flag": { "bingian_triggered": false },
+                    "tips_text": "消除【大猜忌】×3（兵諫暫時平息了對峙）"
+                },
+                "failed": {
+                    "prompt": "——（此選項無法選擇）",
+                    "tips_text": ""
+                }
+            }
+        }
+    ]
+}

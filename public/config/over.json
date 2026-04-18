@@ -1,0 +1,54 @@
+{
+    "0": {
+        "name": "完美結局",
+        "sub_name": "吳侯終於安心了",
+        "text": "勝利條件並非建功立業，而是獲得吳侯的信任。你做到了。",
+        "condition": {
+            "counter.suspicion=": 0,
+            "flag.chibi_done": true
+        },
+        "locked": true,
+        "bg": "over/ending_perfect"
+    },
+    "1": {
+        "name": "功高震主",
+        "sub_name": "無論如何，你的真心無法令吳侯安心",
+        "text": "凡人臣者，圖功易，成功難；成功易，守功難；守功易，終功難。你忠於孫氏別無二心是真，但恃權傲上自行其是也是真。",
+        "condition": {
+            "counter.authority>=": 8,
+            "counter.suspicion>=": 5
+        },
+        "locked": false,
+        "bg": "over/ending_1"
+    },
+    "2": {
+        "name": "壯志難酬",
+        "sub_name": "荊州未歸，大業未竟",
+        "text": "如果再給你二十年，也許你會選擇更穩健的策略，你和主公之間也不必互相提防和對抗。但老天不會再給你二十年了，結局已經注定。至少你現在可以去見伯符了。",
+        "condition": {
+            "counter.generation=": 1,
+            "flag.chibi_done": true,
+            "flag.nanjun_failed": true
+        },
+        "locked": false,
+        "bg": "over/ending_2"
+    },
+    "3": {
+        "name": "唇亡齒寒",
+        "sub_name": "你死後，詛咒降臨江東",
+        "text": "你死後，江東大都督的職位受到詛咒，魯肅重病身亡。未消完的七張大猜忌自動爆炸，孫權毒殺了呂蒙。",
+        "condition": {
+            "counter.suspicion>=": 7
+        },
+        "locked": false,
+        "bg": "over/ending_3"
+    },
+    "4": {
+        "name": "自立為王",
+        "sub_name": "結局廢案——遊戲中無法觸發",
+        "text": "因為你與孫策情同手足，又視孫權為親弟，你是孫家的一份子，永遠不可能棄他們而去。",
+        "condition": {},
+        "locked": true,
+        "bg": "over/ending_locked"
+    }
+}

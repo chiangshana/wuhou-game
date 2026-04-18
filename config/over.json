@@ -1,0 +1,58 @@
+{
+    "0": {
+        "name": "完美结局",
+        "sub_name": "吴侯终于安心了",
+        "text": "胜利条件并非建功立业，而是获得吴侯的信任。你做到了。",
+        "condition": {
+            "counter.suspicion=": 0,
+            "counter.generation>=": 1,
+            "flag.chibi_done": true
+        },
+        "bg": "over/ending_perfect",
+        "unlock_gallery": "cg_perfect"
+    },
+    "1": {
+        "name": "功高震主",
+        "sub_name": "无论如何，你的真心无法令吴侯安心",
+        "text": "凡人臣者，图功易，成功难；成功易，守功难；守功易，终功难。你忠于孙氏别无二心是真，但恃权傲上自行其是也是真。",
+        "condition": {
+            "counter.authority>=": 8,
+            "counter.suspicion>=": 5
+        },
+        "bg": "over/ending_1",
+        "unlock_gallery": "cg_ending1"
+    },
+    "2": {
+        "name": "壮志难酬",
+        "sub_name": "荆州未归，大业未竟",
+        "text": "如果再给你二十年，也许你会选择更稳健的策略，你和主公之间也不必互相提防和对抗。但老天不会再给你二十年了，结局已经注定。至少你现在可以去见伯符了。",
+        "condition": {
+            "counter.generation=": 1,
+            "counter.round>=": 40,
+            "flag.chibi_done": true,
+            "flag.nanjun_failed": true
+        },
+        "bg": "over/ending_2",
+        "unlock_gallery": "cg_ending2"
+    },
+    "3": {
+        "name": "唇亡齿寒",
+        "sub_name": "你死后，诅咒降临江东",
+        "text": "你死后，江东大都督的职位受到诅咒，鲁肃重病身亡。未消完的七张大猜忌自动爆炸，孙权毒杀了吕蒙。",
+        "condition": {
+            "counter.suspicion=": 7,
+            "counter.generation=": 1
+        },
+        "bg": "over/ending_3",
+        "unlock_gallery": "cg_ending3"
+    },
+    "4": {
+        "name": "自立为王",
+        "sub_name": "结局废案——游戏中无法触发",
+        "text": "因为你与孙策情同手足，又视孙权为亲弟，你是孙家的一份子，永远不可能弃他们而去。",
+        "condition": {},
+        "locked": true,
+        "bg": "over/ending_locked",
+        "unlock_gallery": null
+    }
+}
