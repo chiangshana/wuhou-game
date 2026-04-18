@@ -55,16 +55,43 @@ const SLIDES: { title: string; body: string }[] = [
 <p class="tut-desc tut-mt">不同地點觸發不同事件，你的選擇決定故事走向與角色狀態。</p>`,
     },
     {
+        title: '屬性系統',
+        body: `<p class="tut-desc">頁面頂端的數值不只是裝飾——它們決定你能走哪條路、要付出什麼代價。</p>
+
+<div class="tut-stats">
+  <div class="tut-stat">
+    <span class="tut-sname">體魄</span>
+    <span class="tut-sbody">軍事行動的基礎。出征消耗體魄，歸零後強行出戰會引發舊傷，自動積累【吳侯的不滿】。</span>
+  </div>
+  <div class="tut-stat">
+    <span class="tut-sname">魅力</span>
+    <span class="tut-sbody">外交與懷柔的根基。魅力越高，每回合新增的讒言越少——你的聲望讓流言難以站穩腳跟。</span>
+  </div>
+  <div class="tut-stat">
+    <span class="tut-sname">智謀</span>
+    <span class="tut-sbody">謀略與洞察力。達到特定門檻，某些事件的隱藏選項會出現——用來看穿孫權真正想問的是什麼。</span>
+  </div>
+  <div class="tut-stat tut-stat-warn">
+    <span class="tut-sname">權勢</span>
+    <span class="tut-sbody">你在江東的聲名。征服牌每次 +1；<strong>≥7 時孫權每回合自動增加猜忌</strong>——功高震主，是把雙面刃。使用人物消除負面牌也會消耗權勢。</span>
+  </div>
+</div>
+
+<div class="tut-warn">
+  ⚠ 這四項屬性之間沒有「最優解」——打仗消耗體魄，外交磨損時間，功勞積累危機。每條路都有代價。
+</div>`,
+    },
+    {
         title: '危險牌——不滿與猜忌',
         body: `<p class="tut-desc">你的手牌中，有些是危險的負面牌。放著不管會釀成大禍。</p>
 
 <div class="tut-cards">
   <div class="tut-card tut-neg">
     <div class="tut-cname">🔴 吳侯的不滿</div>
-    <div class="tut-cbody">孫權對你有所不滿。積累到 <strong>3 張</strong>，自動轉換為 1 張大猜忌。可透過人物或事件消除。<br>⚠ <strong>日終結算</strong>：每次前往地點時，若仍持有此牌，孫權芥蒂日深——自動再加一張。</div>
+    <div class="tut-cbody">孫權對你有所不滿。積累到 <strong>3 張</strong>，自動轉換為 1 張主公的猜忌。可透過人物或事件消除。<br>⚠ <strong>日終結算</strong>：每次前往地點時，若仍持有此牌，孫權芥蒂日深——自動再加一張。</div>
   </div>
   <div class="tut-card tut-neg">
-    <div class="tut-cname">🔴🔴 大猜忌</div>
+    <div class="tut-cname">🔴🔴 主公的猜忌</div>
     <div class="tut-cbody">孫權深度懷疑你。積累到 <strong>7 張</strong>，觸發「兵諫」——孫權要求你以行動證明忠心。需用縱欲牌或特定事件處理。</div>
   </div>
 </div>
@@ -88,7 +115,7 @@ const SLIDES: { title: string; body: string }[] = [
   </div>
   <div class="tut-card tut-func">
     <div class="tut-cname">🍷 縱欲牌</div>
-    <div class="tut-cbody"><strong>拖放至人物欄頂端的孫權</strong>，消除 1 張大猜忌。唯一合法目標就是孫權本人。<br>⚠ 若拖放至其他任何人物，孫權立刻得知，爆發 7 張大猜忌。</div>
+    <div class="tut-cbody"><strong>拖放至人物欄頂端的孫權</strong>，消除 1 張主公的猜忌。唯一合法目標就是孫權本人。<br>⚠ 若拖放至其他任何人物，孫權立刻得知，爆發 7 張主公的猜忌。</div>
   </div>
 </div>`,
     },
@@ -97,14 +124,15 @@ const SLIDES: { title: string; body: string }[] = [
         body: `<p class="tut-desc">右側欄顯示你招募的人物。他們可以協助你消除負面牌，但每回合只能出力一次。</p>
 
 <div class="tut-npc-help">
-  <div class="tut-npc-row">拖動 <span class="tut-tag tut-tag-neg">吳侯的不滿</span> 至合適的人物 → 由其代為轉圜，消除一張不滿</div>
-  <div class="tut-npc-row">拖動 <span class="tut-tag tut-tag-neg">大猜忌</span> 至<strong>金階</strong>人物 → 借其聲望壓制猜忌（銀階無此能力）</div>
+  <div class="tut-npc-row">拖動 <span class="tut-tag tut-tag-neg">吳侯的不滿</span> 至合適的人物 → 消除一張不滿，<strong>消耗 1 點權勢</strong></div>
+  <div class="tut-npc-row">拖動 <span class="tut-tag tut-tag-neg">主公的猜忌</span> 至<strong>金階</strong>人物 → 壓制猜忌，<strong>消耗 2 點權勢</strong>（銀階無此能力）</div>
+  <div class="tut-npc-row">拖動 <span class="tut-tag tut-tag-func">縱欲牌</span> 至頂端<strong>孫權</strong> → 消除一張主公的猜忌，<strong>免費</strong>（孫權的容忍是另一種交換）</div>
 </div>
 
-<p class="tut-desc tut-mt">人物在特定地點、特定回合自動招募。某些事件也會帶來新人物。</p>
+<p class="tut-desc tut-mt">請求他人斡旋需要消耗你的聲望——你欠了人情，孫權也看在眼裡。人物在特定地點、特定回合自動招募。</p>
 
 <div class="tut-warn">
-  ⚠ 注意人物屬性：有些人物在互動中可能累積讒言，需要謹慎使用。
+  ⚠ 注意：某些人物互動中可能額外積累讒言。權勢過低時，消解危機的成本也越難承受。
 </div>`,
     },
     {

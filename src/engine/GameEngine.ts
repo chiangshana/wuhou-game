@@ -71,6 +71,39 @@ const NPC_CANCEL_SCENES: Record<string, string[]> = {
 };
 const NPC_CANCEL_SCENE_IDX: Record<string, number> = {};
 
+// 孫權的莫名猜忌——事件選擇後有機率觸發，皆為無緣無故的新三國風格猜忌
+const PARANOIA_SCENES: string[] = [
+    '你回到都督府，發現孫權派了個小宦官在門口等著，說主公問都督今日是否安好。你說安好。小宦官點頭，原路回去，你看著他走遠，心想，這是在問，還是在查。\n\n（【吳侯的不滿】+1——孫權沒找到他想找的東西，所以更不安了。）',
+
+    '不知道誰，在孫權面前提了一句都督今日的表情比往常嚴肅了些。孫權沒說話，讓那個人退下，然後在案上翻了很久，找一份昨日的奏報對照，看了半天，說不出個所以然，但那種感覺就是消不掉。\n\n（【吳侯的不滿】+1——他什麼都沒找到，所以什麼都可疑。）',
+
+    '張昭向孫權遞了一份本章，說的是今日你說的某句話。本章裡把那句話引用了，加了按語：「都督此言，是何用意？」孫權把那份本章看了三遍，沒有批，壓在書案底下，但他沒有忘。\n\n（【吳侯的不滿】+1——張昭遞折子是他的職責，孫權讀折子是他的習慣，你什麼都沒做，但折子的重量是真的。）',
+
+    '孫權昨夜做了個夢，夢見旗幟在風裡飄，他說不清楚是哪個人的旗幟，但那面旗比他的大。他醒來之後沒有說這件事，只是第二天早上多看了你幾眼，看的方式讓你意識到不對，但你不知道哪裡不對。\n\n（【吳侯的不滿】+1——孫權連夢都要猜忌，這一點你可能永遠沒有辦法解決。）',
+
+    '有傳言說都督在某個場合說了一句話，說的是什麼沒人說清楚，但傳到孫權那裡已經換了三個版本，每個版本都讓孫權皺了一下眉。孫權問左右：「這話你們聽說了嗎？」左右說沒有。孫權說：「那就算了。」但那個「算了」說的是這次，不是以後。\n\n（【吳侯的不滿】+1——傳言是這個地方最便宜的武器，用的人不需要簽名，傷的人沒有辦法追。）',
+
+    '你今日離開某個地方的時候，步伐比往日快了三分。有人去孫權那裡說了這件事，孫權沉默了很久，說：「趕路去哪裡？」那個人說不知道。孫權說：「讓人留意著。」就這樣，沒有其他的命令。\n\n（【吳侯的不滿】+1——你走路的速度，在孫權這裡也是一份情報。）',
+
+    '孫權今日突然問左右：「公瑾這個人，你們說，他心裡最在乎的是什麼？」沒有人敢回答。孫權自己說：「伯符啊。」說完沉默了很久，然後換了個話題，說起今日的奏報，像是什麼都沒說過。\n\n（【吳侯的不滿】+1——他知道答案，問的不是答案，是為了確認那個答案還在讓他難受。）',
+
+    '你說的某句話，傳到孫權那裡，已經不是你說的那個意思了。你說「此役若勝，江東可安」，他聽到的是「此役若勝，都督可定」。這個改動很小，意思很不一樣。孫權把那個說法在心裡放了放，說：「讓人留意一下。」\n\n（【吳侯的不滿】+1——信息在傳遞的過程裡會長出新的形狀，那個形狀有時候比原版更有說服力。）',
+
+    '孫權把今日議事的過程回想了一遍，回想到你說的某段話，停了一下，換了一個角度再想一遍，覺得有什麼不對勁，但說不清楚是哪裡。他把那段話寫下來，放在一個地方，說：「等等看。」\n\n（【吳侯的不滿】+1——那段話裡什麼問題都沒有，但孫權的等等看，從來都不是真的在等，是在找。）',
+
+    '今日有個誰，在孫權面前說都督最近似乎心不在焉。孫權問：「怎麼說？」那個人說了個例子，那個例子是假的，但說得有鼻子有眼。孫權聽完，說：「孤知道了。」那個人走了，孫權一個人坐在那裡，想了半天，沒有說話。\n\n（【吳侯的不滿】+1——假的例子，真的不安，這個地方一直是這樣運作的。）',
+
+    '孫權讓人查了一件很小的事，查的是你上週去了哪個地方，見了哪些人，說了什麼話。那個人查完，回來報告，說沒有什麼特別的。孫權說：「沒有特別的？」那個人說：「沒有。」孫權說：「那為什麼要讓我查？」停頓，「繼續查。」\n\n（【吳侯的不滿】+1——他不知道在查什麼，但查這件事本身讓他安心，所以要繼續查。）',
+
+    '孫權今日在朝上說了一句話，說的是江東的兵馬應該由誰統轄，說得很含糊，但在場的人都聽出了那句話的方向。你聽出來了，但沒有說話。孫權說完，看了你一眼，看的方式讓你意識到那句話就是說給你聽的。\n\n（【吳侯的不滿】+1——你沒有說話，所以他不知道你有沒有聽出來；他不知道，所以他更不安了。）',
+
+    '有個小宦官帶話過來，說主公問都督最近是否有練劍。你說有。小宦官說，主公說「多練練，對身體好」。你把那句話在心裡轉了一下，想不清楚那句話是關心你還是讓你把精力放在劍上而不是其他地方。\n\n（【吳侯的不滿】+1——「對身體好」這四個字可以讀出很多種意思，但孫權說話從來不只有一層。）',
+
+    '今日你說的某件事被人記下來，記下來之後送去給孫權看，孫權看完之後讓人把那個記錄存起來。他沒有說要做什麼，只是存著。那個存著的動作本身，讓你覺得今天少了一點什麼。\n\n（【吳侯的不滿】+1——被記錄，被存放，被等著的感覺，比被直接問話更讓人說不清楚如何應對。）',
+
+    '孫權今日難得什麼事都沒說，只是在一次路過的時候，停下來，看了你一眼，說：「公瑾，你看起來累了。」然後繼續走，沒有等你回答。你站在那裡，想了很久，不知道那句話是觀察，是關心，還是某種提醒。\n\n（【吳侯的不滿】+1——一句「你看起來累了」，在這個地方，可以是很多種意思。你選不出一個讓自己安心的解讀。）',
+];
+
 export class GameEngine {
     private state: GameState;
     private cards: Record<string, CardDef>;
@@ -260,7 +293,7 @@ export class GameEngine {
             }
         }
 
-        if (effect.remove_suspicion) this.removeCards(CARD_SUSPICION, effect.remove_suspicion, '大猜忌');
+        if (effect.remove_suspicion) this.removeCards(CARD_SUSPICION, effect.remove_suspicion, '主公的猜忌');
         if (effect.remove_dissatisfaction) this.removeCards(CARD_DISSATISFACTION, effect.remove_dissatisfaction, '吳侯的不滿');
 
         if (effect.event_on) {
@@ -326,10 +359,10 @@ export class GameEngine {
             return;
         }
         this.removeCard(CARD_INDULGE);
-        // 誤用於其他人物：孫權暴怒，爆七張大猜忌
+        // 誤用於其他人物：孫權暴怒，爆七張主公的猜忌
         if (npcId && this.npcs[npcId]) {
             for (let i = 0; i < 7; i++) this.addCard(CARD_SUSPICION);
-            this.log(`\n孫權聽說了這件事。他什麼都沒說，你的手牌裡多了七張【大猜忌】。`);
+            this.log(`\n孫權聽說了這件事。他什麼都沒說，你的手牌裡多了七張【主公的猜忌】。`);
             this.emit();
             return;
         }
@@ -338,7 +371,7 @@ export class GameEngine {
             this.emit();
             return;
         }
-        this.removeCards(CARD_SUSPICION, 1, '大猜忌');
+        this.removeCards(CARD_SUSPICION, 1, '主公的猜忌');
         this.state.flags['bingian_triggered'] = false;
         // 孫權的扭曲執念——每次輪替一段敘事
         const idx = (this.state.counters['indulge_count'] ?? 0) % INDULGE_SCENES.length;
@@ -380,7 +413,7 @@ export class GameEngine {
             NPC_CANCEL_SCENE_IDX[npcId] = (NPC_CANCEL_SCENE_IDX[npcId] ?? 0) + 1;
             this.log('\n' + scenes[idx]);
         } else {
-            const label = cardType === 'suspicion' ? '大猜忌' : '吳侯的不滿';
+            const label = cardType === 'suspicion' ? '主公的猜忌' : '吳侯的不滿';
             this.log(`\n【${npc.name}】出面周旋，消解一張【${label}】。`);
         }
         // 消除負面牌消耗聲望（縱欲牌路徑走另一方法，此處不受影響）
@@ -494,9 +527,19 @@ export class GameEngine {
         const action = pending.settlementAction;
         if (action.cases?.[tag]) this.applyEffect(action.cases[tag]);
 
+        // 孫權的莫名猜忌：每次做選擇後有 55% 機率觸發——他總能找到理由不安
+        if (Math.random() < 0.55) this.triggerParanoia();
+
         this.state.currentSettlementIndex++;
         this.processCurrentSettlement();
         this.emit();
+    }
+
+    private triggerParanoia() {
+        const idx = (this.state.counters['paranoia_scene_idx'] ?? 0) % PARANOIA_SCENES.length;
+        this.state.counters['paranoia_scene_idx'] = (this.state.counters['paranoia_scene_idx'] ?? 0) + 1;
+        this.addCard(CARD_DISSATISFACTION);
+        this.log('\n' + PARANOIA_SCENES[idx]);
     }
 
     private endEvent() {

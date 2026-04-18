@@ -266,32 +266,28 @@
         .pcard-char   { border: 1px solid #2a3a5a; background: #0a0e16; }
         .pcard-disabled { opacity: 0.35; }
 
-        /* ── Card artwork (when image is present) ── */
-        .pcard-artwork {
-            background-image: var(--card-img);
-            background-size: cover;
-            background-position: center top;
-            min-height: 140px;
-            border-width: 2px !important;
-            position: relative;
+        /* ── CG flash overlay ── */
+        #cg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,0.75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            animation: cg-fadein 0.15s ease;
         }
-        .pcard-negative.pcard-artwork { border-color: #8a6010 !important; }
-        .pcard-artwork .pcard-sym  { display: none; }
-        .pcard-artwork .pcard-name {
-            position: relative;
-            display: inline-block;
-            background: rgba(6,4,2,0.72);
-            padding: 2px 6px;
-            border-radius: 3px;
-            font-size: 11px;
+        #cg-overlay.active { display: flex; }
+        #cg-overlay img {
+            max-width: 55vw;
+            max-height: 72vh;
+            border: 2px solid #8a6010;
+            box-shadow: 0 0 60px rgba(0,0,0,0.9);
         }
-        .pcard-artwork .pcard-sub,
-        .pcard-artwork .pcard-txt  {
-            position: relative;
-            background: rgba(6,4,2,0.65);
-            padding: 1px 6px;
-            border-radius: 2px;
-            display: inline-block;
+        @keyframes cg-fadein {
+            from { opacity: 0; }
+            to   { opacity: 1; }
         }
 
         .pcard-sym  { font-size: 18px; line-height: 1; opacity: 0.85; }
@@ -492,7 +488,19 @@
             display: inline-block; padding: 1px 7px; border-radius: 3px;
             font-size: 11px; font-weight: bold;
         }
-        .tut-tag-neg { background: #2a0808; border: 1px solid #6a2020; color: #e08060; }
+        .tut-tag-neg  { background: #2a0808; border: 1px solid #6a2020; color: #e08060; }
+        .tut-tag-func { background: #061408; border: 1px solid #3a6028; color: #80c060; }
+        .tut-stats { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
+        .tut-stat {
+            display: flex; gap: 12px; align-items: flex-start;
+            padding: 9px 14px; background: #080706;
+            border: 1px solid #2a2010; border-radius: 5px;
+            font-size: 12px; line-height: 1.6;
+        }
+        .tut-stat-warn { border-color: #5a3010; background: #0e0804; }
+        .tut-sname { flex-shrink: 0; width: 32px; font-weight: bold; color: #d0b060; font-size: 13px; }
+        .tut-sbody { color: #907860; }
+        .tut-sbody strong { color: #d0a050; }
         .tut-tips { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
         .tut-tip {
             padding: 9px 14px; background: #080706;
@@ -579,14 +587,31 @@
             padding: 22px 20px;
             background: #0e0c08;
             text-align: center;
+            display: flex; flex-direction: column;
+            max-height: calc(100vh - 80px); overflow: hidden;
         }
-        .ending-title { font-size: 22px; color: #e8c860; letter-spacing: 4px; }
-        .ending-sub   { font-size: 12px; color: #8a7840; margin-top: 6px; letter-spacing: 1px; }
-        .ending-body  { font-size: 13px; color: #a09070; margin-top: 14px; line-height: 1.9; text-align: left; }
+        .ending-narrative {
+            font-size: 13px; color: #a09070; line-height: 2.1;
+            text-align: left; overflow-y: auto;
+            flex: 1 1 auto; min-height: 0;
+            padding: 0 4px 6px 4px;
+            scrollbar-width: thin; scrollbar-color: #3a2a10 #0e0c08;
+        }
+        .ending-narrative::-webkit-scrollbar { width: 6px; }
+        .ending-narrative::-webkit-scrollbar-thumb { background: #3a2a10; border-radius: 3px; }
+        .ending-hr {
+            flex-shrink: 0;
+            border: none; border-top: 1px solid #3a2a10;
+            margin: 16px 0;
+        }
+        .ending-title { flex-shrink: 0; font-size: 22px; color: #e8c860; letter-spacing: 4px; }
+        .ending-sub   { flex-shrink: 0; font-size: 12px; color: #8a7840; margin-top: 6px; letter-spacing: 1px; }
+        .ending-body  { flex-shrink: 0; font-size: 13px; color: #a09070; margin-top: 14px; line-height: 1.9; text-align: left; }
     </style>
 </head>
 <body>
     <div id="root"><div style="padding:40px;color:#6a5a40;">載入中……</div></div>
+    <div id="cg-overlay"><img id="cg-overlay-img" src="" alt=""></div>
     <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

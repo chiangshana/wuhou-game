@@ -146,6 +146,7 @@ export interface EndingDef {
     name: string;
     sub_name: string;
     text: string;
+    narrative?: string;
     condition: Record<string, unknown>;
     locked?: boolean;
     bg: string;

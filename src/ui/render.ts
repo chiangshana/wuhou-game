@@ -7,6 +7,25 @@ const { DISSATISFACTION, SUSPICION, INDULGE, CONQUEST, EXTRAVAGANCE, KILLING } =
 
 let lastLogLength = 0;
 let draggingCardId: number | null = null;
+let prevDissCount = 0;
+let prevSuspCount = 0;
+let cgTimer: ReturnType<typeof setTimeout> | null = null;
+
+function showCgFlash(src: string) {
+    const overlay = document.getElementById('cg-overlay');
+    const img = document.getElementById('cg-overlay-img') as HTMLImageElement | null;
+    if (!overlay || !img) return;
+    if (cgTimer) clearTimeout(cgTimer);
+    img.src = src;
+    overlay.classList.add('active');
+    cgTimer = setTimeout(hideCgOverlay, 2000);
+    overlay.onclick = () => { if (cgTimer) clearTimeout(cgTimer); hideCgOverlay(); };
+}
+
+function hideCgOverlay() {
+    document.getElementById('cg-overlay')?.classList.remove('active');
+    cgTimer = null;
+}
 
 // ── Helpers ────────────────────────────────────────────────────
 
@@ -27,7 +46,7 @@ function hasEligibleNpc(state: GameState, engine: GameEngine, cardType: 'suspici
 
 /** Returns true if this NPC can accept the dragged card right now */
 function canNpcAcceptDrag(npc: NpcDef, cardId: number, isUsed: boolean, hand: number[]): boolean {
-    if (cardId === INDULGE)      return true;  // 縱欲牌可拖至任何人物——但孫權以外會爆七張大猜忌
+    if (cardId === INDULGE)      return true;  // 縱欲牌可拖至任何人物——但孫權以外會爆七張主公的猜忌
     if (cardId === EXTRAVAGANCE) return !isUsed && hand.includes(DISSATISFACTION);
     if (isUsed) return false;
     if (cardId === SUSPICION)      return npc.cancels?.includes('suspicion') ?? false;
@@ -51,11 +70,20 @@ export function renderUI(engine: GameEngine) {
     updateMainArea(state, engine);
     updateHand(state, engine);
     updateNpcPanel(state, engine);
+
+    const newDiss = state.hand.filter(c => c === DISSATISFACTION).length;
+    const newSusp = state.hand.filter(c => c === SUSPICION).length;
+    if (newDiss > prevDissCount) showCgFlash('/cards/neg_dissatisfaction.png');
+    else if (newSusp > prevSuspCount) showCgFlash('/cards/neg_suspicion.png');
+    prevDissCount = newDiss;
+    prevSuspCount = newSusp;
 }
 
 // ── Initial DOM Build ─────────────────────────────────────────
 
 function buildDOM(state: GameState, engine: GameEngine) {
+    prevDissCount = 0;
+    prevSuspCount = 0;
     const root = document.getElementById('root')!;
     root.innerHTML = '';
     root.id = 'app-root';
@@ -129,10 +157,10 @@ function headerHTML(state: GameState): string {
             <div class="stat ${slander >= 3 ? 'stat-warn' : ''}" title="讒言：每積累5點自動轉化為一張【吳侯的不滿】。魅力越高，讒言增速越慢。">
                 <span class="stat-l">讒言</span><span class="stat-v">${slander}/5</span>
             </div>
-            <div class="stat ${diss >= 2 ? 'stat-warn' : ''}" title="吳侯的不滿：滿3張自動合成一張【大猜忌】。使用人物消除需消耗1點權勢。">
+            <div class="stat ${diss >= 2 ? 'stat-warn' : ''}" title="吳侯的不滿：滿3張自動合成一張【主公的猜忌】。使用人物消除需消耗1點權勢。">
                 <span class="stat-l">不滿</span><span class="stat-v">${diss}/3</span>
             </div>
-            <div class="stat ${susp >= 5 ? 'stat-warn' : ''}" title="大猜忌：滿7張觸發【兵諫】——局勢失控，遊戲結束。使用人物消除需消耗2點權勢。">
+            <div class="stat ${susp >= 5 ? 'stat-warn' : ''}" title="主公的猜忌：滿7張觸發【兵諫】——局勢失控，遊戲結束。使用人物消除需消耗2點權勢。">
                 <span class="stat-l">猜忌</span><span class="stat-v">${susp}/7</span>
             </div>
             <div class="stat ${physique <= 1 ? 'stat-warn' : ''}" title="體魄：武力與耐力，軍事行動的基礎。歸零時強行出征將引發舊傷，自動積累不滿。">
@@ -177,8 +205,12 @@ function updateMainArea(state: GameState, engine: GameEngine) {
     if (!el) return;
 
     if (state.phase === 'over' && state.ending) {
+        const narrativeHTML = state.ending.narrative
+            ? `<div class="ending-narrative">${escHtml(state.ending.narrative)}</div><div class="ending-hr"></div>`
+            : '';
         el.innerHTML = `
             <div class="ending">
+                ${narrativeHTML}
                 <div class="ending-title">【${state.ending.name}】</div>
                 <div class="ending-sub">${state.ending.sub_name}</div>
                 <div class="ending-body">${escHtml(state.ending.text)}</div>
@@ -318,8 +350,8 @@ function updateHand(state: GameState, engine: GameEngine) {
     // Sort: 讒言 escalation chain first (不滿→猜忌), then functional cards
     const HAND_ORDER = [DISSATISFACTION, SUSPICION, KILLING, EXTRAVAGANCE, CONQUEST, INDULGE];
     const sorted = [...grouped.entries()].sort((a, b) => {
-        const ai = HAND_ORDER.indexOf(a[0]);
-        const bi = HAND_ORDER.indexOf(b[0]);
+        const ai = HAND_ORDER.indexOf(a[0] as typeof HAND_ORDER[0]);
+        const bi = HAND_ORDER.indexOf(b[0] as typeof HAND_ORDER[0]);
         return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
     });
 
@@ -338,18 +370,11 @@ function buildCardEl(card: CardDef, count: number, id: number, isIdle: boolean, 
     const el = document.createElement('div');
     el.className = `pcard pcard-${card.type}${card.disabled ? ' pcard-disabled' : ''}`;
 
-    // Only negative cards have actual PNG images in public/cards/
-    if (card.resource && card.type === 'negative') {
-        el.classList.add('pcard-artwork');
-        el.style.setProperty('--card-img', `url('/${card.resource}.png')`);
-    }
-
     const sym: Record<number, string> = {
         [CONQUEST]: '⚔', [INDULGE]: '🍷', [EXTRAVAGANCE]: '💰', [KILLING]: '🗡',
         [SUSPICION]: '⚠', [DISSATISFACTION]: '👁',
     };
 
-    // Always show count for functional/negative cards so the player knows how many remain
     const showCount = count > 1 || card.type === 'func_card' || card.type === 'negative';
     el.innerHTML = `
         <div class="pcard-sym">${sym[id] ?? '◈'}</div>
@@ -374,7 +399,7 @@ function buildCardEl(card: CardDef, count: number, id: number, isIdle: boolean, 
     if (id === INDULGE && state.generation === 1) {
         el.draggable = true;
         el.classList.add('pcard-drag');
-        el.title = '拖放至孫權（人物欄頂端）：消除一張大猜忌。拖至其他人物：孫權震怒，爆發七張大猜忌！';
+        el.title = '拖放至孫權（人物欄頂端）：消除一張主公的猜忌。拖至其他人物：孫權震怒，爆發七張主公的猜忌！';
         el.addEventListener('dragstart', (e) => {
             draggingCardId = INDULGE;
             e.dataTransfer!.setData('cardId', String(INDULGE));
@@ -457,7 +482,7 @@ function buildConquestZone(engine: GameEngine): HTMLElement {
 function buildSunQuanZone(engine: GameEngine, isIdle: boolean): HTMLElement {
     const zone = document.createElement('div');
     zone.className = 'sunquan-zone';
-    zone.title = '江東之主，你的主公。喜怒無常，疑心深重，又對你有著某種說不清道不明的執念。\n\n【縱欲牌】唯一合法目標——拖放縱欲牌至此消除一張大猜忌。';
+    zone.title = '江東之主，你的主公。喜怒無常，疑心深重，又對你有著某種說不清道不明的執念。\n\n【縱欲牌】唯一合法目標——拖放縱欲牌至此消除一張主公的猜忌。';
     zone.innerHTML = `
         <div class="sq-icon">👑</div>
         <div class="sq-info">
