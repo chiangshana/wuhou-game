@@ -5,7 +5,7 @@
     "is_replay": 0,
     "auto_start": false,
     "start_trigger": true,
-    "on": { "round_once": 21 },
+    "on": { "round_once": 29 },
     "condition": {},
     "location": "headquarters",
     "settlement": [

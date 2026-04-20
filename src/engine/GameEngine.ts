@@ -527,8 +527,8 @@ export class GameEngine {
         const action = pending.settlementAction;
         if (action.cases?.[tag]) this.applyEffect(action.cases[tag]);
 
-        // 孫權的莫名猜忌：每次做選擇後有 55% 機率觸發——他總能找到理由不安
-        if (Math.random() < 0.55) this.triggerParanoia();
+        // 孫權的莫名猜忌：每次做選擇後有 20% 機率觸發——他總能找到理由不安
+        if (Math.random() < 0.20) this.triggerParanoia();
 
         this.state.currentSettlementIndex++;
         this.processCurrentSettlement();

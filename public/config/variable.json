@@ -11,7 +11,8 @@
         "authority":       { "name": "權勢",       "max": 10  },
         "physique":        { "name": "體魄",       "max": 10, "initial": 5 },
         "charm":           { "name": "魅力",       "max": 999 },
-        "wisdom":          { "name": "智謀",       "max": 999 }
+        "wisdom":          { "name": "智謀",       "max": 999 },
+        "sunquan_trust":   { "name": "吳侯的信重", "max": 999 }
     },
 
     "flags": {
@@ -30,7 +31,8 @@
         "burned_cao_letter": false,
         "lushu_cautious": false,
         "lumu_reads": false,
-        "jingzhou_recovered": false
+        "jingzhou_recovered": false,
+        "baqiu_done": false
     },
 
     "generation_map": {
